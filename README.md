@@ -1,4 +1,4 @@
-# RealityLens – Multimodal Deepfake Detection
+# RealityLens – Multimodal Deepfake Detection for images, video and audio
 
 A Flask web app that checks images, videos and audio for signs of AI manipulation.
 It shows a verdict, a confidence score, keeps a scan history (SQLite) and exports PDF reports.
