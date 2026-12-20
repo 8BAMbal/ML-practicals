@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Scan history</h1>
+{% if scans %}
+<table>
+  <tr><th>#</th><th>File</th><th>Type</th><th>Verdict</th><th>Confidence</th><th>Date</th><th></th></tr>
+  {% for s in scans %}
+  <tr>
+    <td>{{ s.id }}</td><td>{{ s.filename }}</td><td>{{ s.media_type|title }}</td>
+    <td class="{{ 'fake' if s.label == 'FAKE' else 'real' }}">{{ s.label }}</td>
+    <td>{{ s.confidence }}%</td><td>{{ s.created_at }}</td>
+    <td>
+      <a href="{{ url_for('result', scan_id=s.id) }}">View</a> |
+      <a href="{{ url_for('report', scan_id=s.id) }}">PDF</a>
+      <form method="post" action="{{ url_for('delete', scan_id=s.id) }}" style="display:inline">
+        <button class="link" type="submit">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}<p>No scans yet.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Result</h1>
+<div class="card">
+  <p class="verdict {{ 'fake' if scan.label == 'FAKE' else 'real' }}">
+    {{ 'Likely FAKE / manipulated' if scan.label == 'FAKE' else 'Likely REAL / authentic' }}
+  </p>
+  <p>Confidence: <strong>{{ scan.confidence }}%</strong></p>
+  <div class="bar"><div class="fill {{ 'fake' if scan.label == 'FAKE' else 'real' }}"
+       style="width: {{ scan.confidence }}%"></div></div>
+  <table>
+    <tr><th>File</th><td>{{ scan.filename }}</td></tr>
+    <tr><th>Type</th><td>{{ scan.media_type|title }}</td></tr>
+    <tr><th>Fake probability</th><td>{{ scan.fake_probability }}%</td></tr>
+    {% for k, v in details.items() %}
+    <tr><th>{{ k.replace('_', ' ')|title }}</th><td>{{ v }}</td></tr>
+    {% endfor %}
+  </table>
+  <p class="note">This is a model estimate, not proof. Verify important media by other means.</p>
+  <a class="btn" href="{{ url_for('report', scan_id=scan.id) }}">Download PDF report</a>
+  <a class="btn secondary" href="{{ url_for('index') }}">Scan another</a>
+</div>
+{% endblock %}

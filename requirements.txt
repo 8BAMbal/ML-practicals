@@ -1,0 +1,8 @@
+tensorflow
+opencv-python<5
+librosa
+numpy
+scikit-learn
+matplotlib
+flask
+reportlab

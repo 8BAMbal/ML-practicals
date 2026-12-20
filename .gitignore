@@ -1,0 +1,23 @@
+# Environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+.vscode/
+
+# Datasets and raw videos (large, and covered by dataset licences)
+archive/
+raw/
+data/
+
+# Runtime files
+uploads/
+reports/
+*.db
+
+# Secrets
+.env
+*.pem
+
+# Backup models (keep only the main model)
+models/*_v1.keras

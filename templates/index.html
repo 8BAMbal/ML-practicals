@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Check if media is real</h1>
+<p>Upload an image, video or audio file to analyze it for signs of manipulation.</p>
+<form method="post" action="{{ url_for('analyze') }}" enctype="multipart/form-data"
+      onsubmit="this.querySelector('button').textContent='Analyzing...'">
+  <input type="file" name="media" required
+         accept=".jpg,.jpeg,.png,.webp,.mp4,.avi,.mov,.mkv,.webm,.wav,.mp3,.flac,.ogg,.m4a">
+  <button type="submit">Analyze</button>
+</form>
+{% endblock %}
